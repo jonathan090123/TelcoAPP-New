@@ -7,63 +7,72 @@
         .container-fluid {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 1.5rem;
         }
 
         /* HEADER (Sama dengan Dashboard) */
         .page-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            margin-bottom: 2rem;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
             box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
             display: flex;
+            flex-direction: column;
+            gap: 1rem;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .page-header h1 {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
         .page-header p {
             opacity: 0.9;
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin: 0;
         }
 
         /* CARD TABLE */
         .table-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             overflow: hidden;
             border: 1px solid #e9ecef;
         }
 
-        /* TABLE STYLES */
+        /* TABLE STYLES - responsive wrapper */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
         .custom-table {
             width: 100%;
             border-collapse: collapse;
+            font-size: 0.9rem;
         }
 
         .custom-table th {
             background: #f8f9fa;
-            padding: 1.2rem;
+            padding: 1rem;
             text-align: left;
             font-weight: 600;
             color: #666;
             border-bottom: 2px solid #eee;
             text-transform: uppercase;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .custom-table td {
-            padding: 1.2rem;
+            padding: 1rem;
             border-bottom: 1px solid #f1f1f1;
             color: #333;
             vertical-align: middle;
@@ -93,10 +102,10 @@
         /* EMPTY STATE */
         .empty-state {
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 3rem 2rem;
         }
         .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
-        .empty-text { color: #666; font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .empty-text { color: #666; font-size: 1rem; margin-bottom: 1.5rem; }
 
         /* BUTTONS */
         .btn-primary {
@@ -109,6 +118,7 @@
             transition: transform 0.2s;
             border: none;
             display: inline-block;
+            font-size: 0.9rem;
         }
         .btn-primary:hover {
             transform: translateY(-2px);
@@ -132,9 +142,27 @@
             color: #667eea;
         }
 
-        @media (max-width: 768px) {
-            .page-header { flex-direction: column; text-align: center; gap: 1rem; }
+        @media (max-width: 640px) {
+            .container-fluid {
+                padding: 1rem;
+            }
+            .page-header {
+                padding: 1.25rem 1rem;
+                flex-direction: column;
+            }
+            .page-header h1 { font-size: 1.5rem; }
+            .page-header p { font-size: 0.85rem; }
+            .custom-table { font-size: 0.85rem; }
+            .custom-table th { padding: 0.75rem; font-size: 0.7rem; }
+            .custom-table td { padding: 0.75rem; }
             .table-responsive { overflow-x: auto; }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 @endsection
@@ -147,7 +175,7 @@
             <h1>💳 Riwayat Transaksi</h1>
             <p>Daftar semua pembelian paket data Anda</p>
         </div>
-        <div>
+        <div style="margin-top: 1rem; width: 100%; display: flex; justify-content: flex-start;">
             <a href="{{ route('home') }}#paket-data" class="btn-outline">
                 + Beli Paket Baru
             </a>

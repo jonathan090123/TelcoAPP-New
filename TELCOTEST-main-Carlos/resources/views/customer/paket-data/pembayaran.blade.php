@@ -4,162 +4,65 @@
 
 @section('extra-styles')
     <style>
-        .payment-container {
-            max-width: 700px;
-            margin: 3rem auto;
-        }
-
-        .payment-card {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
-            overflow: hidden;
-            border: 1px solid #f0f0f0;
-        }
-
-        .payment-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 2rem;
-            text-align: center;
-            color: white;
-        }
-
-        .payment-body {
-            padding: 2.5rem;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem 0;
-            border-bottom: 1px dashed #eee;
-        }
-
-        .detail-row:last-child {
-            border-bottom: none;
-        }
-
-        .detail-label {
-            color: #666;
-            font-weight: 500;
-        }
-
-        .detail-value {
-            font-weight: 700;
-            color: #333;
-            text-align: right;
-        }
-
-        .total-row {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 2px solid #f0f0f0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .total-label {
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-
-        .total-value {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #667eea;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            background: rgba(255, 255, 255, 0.2);
-            margin-top: 10px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            width: 100%;
-            padding: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            margin-top: 1.5rem;
-        }
-
-        .btn-secondary {
-            background: #f8f9fa;
-            color: #333;
-            border: 1px solid #ddd;
-            width: 100%;
-            padding: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            margin-top: 0.5rem;
-        }
+        /* Keep global layout background and navbar from layouts.app; only small reset to avoid heavy old styles */
+        body { background: inherit; }
+        .status-badge { display:inline-block; padding:4px 12px; border-radius:999px; background: rgba(255,255,255,0.15); }
     </style>
 @endsection
 
 @section('content')
-    <div class="container payment-container">
-        <div class="payment-card">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
-            <div class="payment-header">
-                <h2>Detail Transaksi</h2>
-                <div class="status-badge">
-                    {{ strtoupper($transaksi->status) }}
-                </div>
-                <p class="mb-0 mt-2 opacity-75">Kode: {{ $transaksi->order_id }}</p>
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-md sm:shadow-md mb-6 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="flex-grow">
+                <h1 class="text-2xl sm:text-3xl font-bold">Detail Transaksi</h1>
+                <div class="mt-1 text-xs sm:text-sm text-white/90">Kode: <strong>{{ $transaksi->order_id }}</strong></div>
+                <div class="mt-2"><span class="status-badge">{{ strtoupper($transaksi->status) }}</span></div>
             </div>
 
-            <div class="payment-body">
+            <div class="text-right">
+                <div class="text-xs sm:text-sm">Tanggal</div>
+                <div class="text-base sm:text-lg font-semibold mt-1">{{ $transaksi->created_at->format('d M Y, H:i') }}</div>
+            </div>
+        </div>
 
-                <div class="detail-row">
-                    <span class="detail-label">Produk Paket</span>
-                    <span class="detail-value">
-                        {{ $transaksi->product->product_name ?? 'Produk tidak tersedia' }}
-                    </span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div class="lg:col-span-2 bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-sm border border-gray-100">
+                <h2 class="text-base sm:text-lg font-semibold text-indigo-600">{{ $transaksi->product->product_name ?? 'Produk tidak tersedia' }}</h2>
+
+                <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600">
+                    <div>
+                        <div class="text-xs text-gray-400">Metode</div>
+                        <div class="font-medium">{{ ucfirst($transaksi->payment_type ?? 'midtrans') }}</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-400">Jumlah</div>
+                        <div class="font-medium">Rp {{ number_format($transaksi->amount, 0, ',', '.') }}</div>
+                    </div>
                 </div>
 
-                <div class="detail-row">
-                    <span class="detail-label">Nomor Tujuan</span>
-                    <span class="detail-value">-</span>
+                <div class="mt-6 text-xs sm:text-sm text-gray-500">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Aktivasi otomatis setelah pembayaran dikonfirmasi.</li>
+                        <li>Jika ada masalah, hubungi support.</li>
+                    </ul>
                 </div>
+            </div>
 
-                <div class="detail-row">
-                    <span class="detail-label">Metode Pembayaran</span>
-                    <span class="detail-value">{{ ucfirst($transaksi->payment_type ?? 'midtrans') }}</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Tanggal</span>
-                    <span class="detail-value">{{ $transaksi->created_at->format('d M Y, H:i') }}</span>
-                </div>
-
-                <div class="total-row">
-                    <span class="total-label">Total Bayar</span>
-                    <span class="total-value">Rp {{ number_format($transaksi->amount, 0, ',', '.') }}</span>
+            <div class="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-sm border border-gray-100">
+                <div class="text-xs sm:text-sm text-gray-600">Ringkasan</div>
+                <div class="mt-3 flex items-center justify-between">
+                    <div class="text-xs sm:text-sm text-gray-500">Total Bayar</div>
+                    <div class="text-lg sm:text-xl font-bold">Rp {{ number_format($transaksi->amount, 0, ',', '.') }}</div>
                 </div>
 
                 @if ($transaksi->status == 'pending')
-                    <!-- Tombol Snap -->
-                    <button id="pay-button" class="btn btn-primary">
-                        Selesaikan Pembayaran
-                    </button>
+                    <button id="pay-button" class="mt-6 w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-2 sm:py-2.5 rounded-lg font-semibold text-sm sm:text-base">Selesaikan Pembayaran</button>
                 @else
-                    <button class="btn btn-success" style="width:100%; margin-top:1.5rem; cursor:default;">
-                        ✅ Pembayaran Berhasil
-                    </button>
+                    <div class="mt-6 w-full bg-green-100 text-green-800 py-2 sm:py-2.5 rounded-lg text-center font-semibold text-sm sm:text-base">✅ Pembayaran Berhasil</div>
                 @endif
 
-                <a href="{{ route('customer.transaksi.riwayat') }}"
-                    class="btn btn-secondary text-center text-decoration-none d-block">
-                    Kembali ke Riwayat
-                </a>
-
+                <a href="{{ route('customer.transaksi.riwayat') }}" class="mt-4 block text-center text-xs sm:text-sm text-gray-600 hover:underline">Kembali ke Riwayat</a>
             </div>
         </div>
     </div>

@@ -77,12 +77,30 @@
         </li>
     @endguest
 
+        
+
     @auth
         <li>
             <a href="{{ route('dashboard') }}"
                 class="flex items-center gap-2 px-3 py-2 rounded-xl transition
                {{ request()->routeIs('dashboard') ? 'text-blue-600 bg-blue-50' : 'hover:bg-blue-50 hover:text-blue-600' }}">
                  Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ route('customer.paket-data.index') }}"
+                class="flex items-center gap-2 px-3 py-2 rounded-xl transition
+                {{ request()->routeIs('customer.paket-data.*') ? 'text-blue-600 bg-blue-50' : 'hover:bg-blue-50 hover:text-blue-600' }}">
+                Daftar Paket
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ route('customer.transaksi.riwayat') }}"
+                class="flex items-center gap-2 px-3 py-2 rounded-xl transition
+                {{ request()->routeIs('customer.transaksi.*') ? 'text-blue-600 bg-blue-50' : 'hover:bg-blue-50 hover:text-blue-600' }}">
+                Riwayat Transaksi
             </a>
         </li>
 
@@ -167,6 +185,14 @@
                  Keunggulan
             </a>
         @endguest
+
+            <a href="{{ route('customer.paket-data.index') }}" class="flex items-center gap-2 py-2">
+                 Daftar Paket
+            </a>
+
+              <a href="{{ route('customer.transaksi.riwayat') }}" class="flex items-center gap-2 py-2">
+                  Riwayat Transaksi
+              </a>
 
 
         @auth

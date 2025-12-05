@@ -1,273 +1,71 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Transaksi')
-
-@section('extra-styles')
-    <style>
-        /* Gunakan Gaya Dasar dari Dashboard Baru agar Konsisten */
-        .container-fluid {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Header Ungu (Sama seperti Dashboard) */
-        .page-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .page-header h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-header p {
-            opacity: 0.9;
-            font-size: 1rem;
-            margin: 0;
-        }
-
-        /* Filter / Action Bar */
-        .action-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Card Container untuk Tabel */
-        .table-card {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            overflow: hidden;
-            border: 1px solid #e9ecef;
-        }
-
-        /* Table Styles */
-        .custom-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-
-        .custom-table th {
-            background: #f8f9fa;
-            padding: 1.2rem;
-            text-align: left;
-            font-weight: 600;
-            color: #555;
-            border-bottom: 2px solid #eee;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-        }
-
-        .custom-table td {
-            padding: 1.2rem;
-            border-bottom: 1px solid #f1f1f1;
-            color: #333;
-            vertical-align: middle;
-        }
-
-        .custom-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .custom-table tr:hover {
-            background-color: #fafbff;
-        }
-
-        /* Badges */
-        .status-badge {
-            padding: 0.4rem 1rem;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: capitalize;
-        }
-        .status-success { background: #d1e7dd; color: #0f5132; }
-        .status-pending { background: #fff3cd; color: #664d03; }
-        .status-failed { background: #f8d7da; color: #842029; }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-        .empty-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            color: #ddd;
-        }
-        .empty-text {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Buttons */
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: transform 0.2s;
-            border: none;
-            display: inline-block;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-            color: white;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #667eea;
-            color: #667eea;
-            padding: 0.6rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        .btn-outline:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .table-responsive {
-                overflow-x: auto;
-            }
-            .page-header {
-                padding: 1.5rem;
-                flex-direction: column;
-                text-align: center;
-                gap: 1rem;
-            }
-            .action-bar {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-    </style>
-@endsection
+@section('title', 'Daftar Paket')
 
 @section('content')
-<div class="container-fluid">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
-    <!-- Header Halaman (Gaya Baru) -->
-    <div class="page-header">
-        <div>
-            <h1>💳 Riwayat Transaksi</h1>
-            <p>Daftar semua pembelian paket data Anda</p>
+    {{-- HEADER (match dashboard style) --}}
+    <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg sm:shadow-xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 lg:gap-6">
+        <div class="w-full lg:w-auto">
+            <h1 class="text-2xl sm:text-3xl font-bold flex items-center gap-2 flex-wrap">📦 Daftar Paket</h1>
+            <p class="text-white/90 mt-1 text-sm sm:text-base">Semua paket dikelompokkan berdasarkan operator. Pilih paket dan klik Beli.</p>
         </div>
-        <div>
-            <div style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 10px; backdrop-filter: blur(5px);">
-                <small style="display:block; opacity: 0.8;">Total Pengeluaran</small>
-                <!-- Hitung total pengeluaran user -->
-                <strong style="font-size: 1.2rem;">Rp {{ number_format($transaksi->sum('harga'), 0, ',', '.') }}</strong>
-            </div>
+
+        <div class="text-right lg:ml-auto">
+            <div class="text-xs sm:text-sm opacity-90">Total Paket</div>
+            <div class="text-2xl sm:text-3xl font-extrabold mt-1">{{ isset($paketData) ? $paketData->count() : 0 }}</div>
         </div>
     </div>
 
-    <!-- Filter & Navigasi -->
-    <div class="action-bar">
-        <a href="{{ route('home') }}#paket-data" class="btn-primary">
-            + Beli Paket Baru
-        </a>
-        <a href="{{ route('dashboard') }}" class="btn-outline">
-            ← Kembali ke Dashboard
-        </a>
+    {{-- Filter label --}}
+    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
+        <form method="GET" action="{{ route('customer.paket-data.index') }}" class="w-full sm:w-auto">
+            <select name="operator" class="w-full sm:w-auto border border-gray-200 rounded-md px-3 py-2 text-sm" onchange="this.form.submit()">
+                <option value="">Semua Operator</option>
+                @if(isset($paketData))
+                    @foreach($paketData->pluck('operator')->unique() as $op)
+                        <option value="{{ $op }}" {{ request('operator')===$op ? 'selected' : '' }}>{{ $op }}</option>
+                    @endforeach
+                @endif
+            </select>
+        </form>
+
+        <a href="{{ route('dashboard') }}" class="w-full sm:w-auto sm:ml-auto inline-block text-center bg-white/10 text-white px-4 py-2 rounded-md text-sm hover:bg-white/20 transition">← Kembali</a>
     </div>
 
-    <!-- Tabel Transaksi -->
-    <div class="table-card">
-        @if($transaksi->count() > 0)
-            <div class="table-responsive">
-                <table class="custom-table">
-                    <thead>
-                        <tr>
-                            <th>Kode TRX</th>
-                            <th>Paket Data</th>
-                            <th>Harga</th>
-                            <th>Status</th>
-                            <th>Tanggal</th>
-                            <th>Metode</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($transaksis as $transaksi)
-                            <tr>
-                                <td>
-                                    <strong style="color: #667eea; font-family: monospace;">
-                                        {{ $transaksi->kode_transaksi ?? '-' }}
-                                    </strong>
-                                </td>
-                                <td>
-                                    <div style="font-weight: 600;">
-                                        @if($transaksi->paketData)
-                                            {{ $transaksi->paketData->nama }}
-                                        @elseif($transaksi->product)
-                                            {{ $transaksi->product->product_name }}
-                                        @else
-                                            <span class="text-muted">Produk dihapus</span>
-                                        @endif
-                                    </div>
-                                    <!-- Badge Operator Kecil (Opsional) -->
-                                    @if(isset($transaksi->product->operator))
-                                        <small style="background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem;">
-                                            {{ $transaksi->product->operator }}
-                                        </small>
-                                    @endif
-                                </td>
-                                <td>
-                                    <strong>Rp {{ number_format($transaksi->harga ?? 0, 0, ',', '.') }}</strong>
-                                </td>
-                                <td>
-                                    @php
-                                        $status = $transaksi->status ?? 'pending';
-                                        $badgeClass = 'status-' . ($status == 'success' ? 'success' : ($status == 'pending' ? 'pending' : 'failed'));
-                                    @endphp
-                                    <span class="status-badge {{ $badgeClass }}">
-                                        {{ ucfirst($status) }}
-                                    </span>
-                                </td>
-                                <td style="color: #666; font-size: 0.9rem;">
-                                    {{ $transaksi->created_at->format('d M Y, H:i') }}
-                                </td>
-                                <td>
-                                    <span style="color: #888; font-size: 0.9rem;">
-                                        {{ ucfirst($transaksi->metode_pembayaran ?? 'Pulsa') }}
-                                    </span>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+    {{-- Paket per Operator --}}
+    @if(isset($paketData) && $paketData->count())
+        @php $byOperator = $paketData->groupBy('operator'); @endphp
+        @foreach($byOperator as $operator => $items)
+            <h3 class="text-lg sm:text-xl font-bold text-gray-700 mt-8 sm:mt-10 mb-4 flex items-center gap-2">
+                <i data-lucide="radio" class="w-4 sm:w-5 h-4 sm:h-5 text-indigo-500"></i>
+                {{ $operator }}
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                @foreach($items as $item)
+                    <div class="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 relative flex flex-col h-full">
+
+                        @if(isset($item->is_popular) && $item->is_popular)
+                            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-green-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs font-semibold">Populer</span>
+                        @endif
+
+                        <h2 class="text-base sm:text-lg font-semibold text-indigo-600 border-b pb-2">{{ $item->product_name }}</h2>
+
+                        <div class="text-xl sm:text-2xl font-bold text-gray-800 mt-2 sm:mt-3">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
+
+
+                        <form action="{{ route('customer.transaksi.create', $item->id) }}" method="GET" class="mt-auto pt-4 sm:pt-5">
+                            <button class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-2 sm:py-2.5 rounded-lg shadow hover:shadow-lg transition text-sm sm:text-base">Beli Sekarang</button>
+                        </form>
+                    </div>
+                @endforeach
             </div>
-        @else
-            <!-- Tampilan Kosong (Empty State) -->
-            <div class="empty-state">
-                <div class="empty-icon">📭</div>
-                <h3>Belum ada transaksi</h3>
-                <p class="empty-text">Anda belum pernah melakukan pembelian paket data apapun.</p>
-                <a href="{{ route('home') }}#paket-data" class="btn-primary">Mulai Belanja</a>
-            </div>
-        @endif
-    </div>
+        @endforeach
+    @else
+        <div class="text-center text-gray-500 mt-8 text-sm sm:text-base py-8">Tidak ada paket tersedia.</div>
+    @endif
+
 </div>
 @endsection
